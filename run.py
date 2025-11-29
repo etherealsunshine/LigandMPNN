@@ -674,7 +674,7 @@ def main(args) -> None:
                         )
 
 
-if __name__ == "__main__":
+def build_arg_parser() -> argparse.ArgumentParser:
     argparser = argparse.ArgumentParser(
         formatter_class=argparse.ArgumentDefaultsHelpFormatter
     )
@@ -986,5 +986,10 @@ if __name__ == "__main__":
         help="1-pack side chains using ligand context, 0 - do not use it.",
     )
 
-    args = argparser.parse_args()
+    return argparser
+
+
+if __name__ == "__main__":
+    parser = build_arg_parser()
+    args = parser.parse_args()
     main(args)

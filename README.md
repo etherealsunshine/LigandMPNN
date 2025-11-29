@@ -20,6 +20,24 @@ python run.py \
         --out_folder "./outputs/default"
 ```
 
+### Running on Modal
+The repository also contains a `modal_app.py` helper that lets you execute LigandMPNN on [Modal](https://modal.com/) GPUs without maintaining your own environment.
+
+1. Install the Modal client and authenticate once:
+   ```
+   pip install modal
+   modal token new
+   ```
+2. Run inference on Modal (arguments mirror the `@stub.local_entrypoint` signature):
+   ```
+   modal run modal_app.py --pdb-path ./inputs/1BC8.pdb --out-dir ./modal_outputs --model-type ligand_mpnn --number-of-batches 2
+   ```
+3. Pass any additional LigandMPNN flags through `--extra-args`, e.g.
+   ```
+   modal run modal_app.py --pdb-path ./inputs/1BC8.pdb --extra-args "--save_stats 1 --bias_AA \"W:3.0\""
+   ```
+   The script uploads your PDB to Modal, downloads checkpoints if needed, runs `run.py`, then streams the `outputs/` folder back to `--out-dir`.
+
 ### Dependencies
 To run the model you will need to have Python>=3.0, PyTorch, Numpy installed, and to read/write PDB files you will need [Prody](https://pypi.org/project/ProDy/).
 
